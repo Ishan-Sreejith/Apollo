@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Apollo UI Lab",
+  "version": "4.4",
+  "description": "Terminal-based UI editor. Activate with Cmd+Shift+Y",
+  "permissions": ["activeTab", "storage"],
+  "web_accessible_resources": [
+    {
+      "resources": ["sound.mp3"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "toggle-apollo": {
+      "suggested_key": {
+        "mac": "Command+Shift+Y",
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Toggle Apollo UI Lab terminal"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["apollo-content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
